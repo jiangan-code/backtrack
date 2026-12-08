@@ -1,3 +1,8 @@
+> [!NOTE]
+> **项目说明与开源协议声明（MIT License）**
+> 本仓库（`backtrack`）是基于上游开源项目 [`kunchenguid/backpass`](https://github.com/kunchenguid/backpass) 整理的方便上手打包版，用于配合视频教程《像工程师一样维护项目》快速体验：用历史 AI 会话记录作为证据，按严格 token 预算迭代 `AGENTS.md` 与项目规则。
+> 本仓库完整保留上游全部源码与原始 [LICENSE](./LICENSE)（MIT License, Copyright (c) 2026 Kun Chen），未对核心实现做功能修改，特此向原作者致谢。
+
 <h1 align="center">backpass</h1>
 <p align="center">
   <a href="https://github.com/kunchenguid/backpass/actions/workflows/ci.yml"
