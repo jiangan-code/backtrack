@@ -21,7 +21,7 @@ import { skillStagingRefusal } from "./workspace.js";
  * Nothing else resolves: no basename, directory, glob, or arbitrary existing file.
  * A spec that matches nothing, or more than one thing, is an error that lists the
  * valid names. The target restricts the write surface within the same scope; see
- * README.md's cache rules for evidence reuse across memory targets.
+ * docs/guide.md's cache rules for evidence reuse across memory targets.
  */
 
 export const SURFACE_TARGET = Object.freeze({ kind: "surface" });

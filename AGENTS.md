@@ -7,7 +7,8 @@ evidence-backed edits to `AGENTS.md` / `CLAUDE.md` under a token budget.
 ## Orientation
 
 - `VISION.md` is the acceptance policy; run its closing accept/resist test against `VISION.md` alone.
-- `README.md` documents the user-facing surface and how each stage works; `src/cli.js` is the authoritative flag list.
+- `README.md` (Chinese) and `README.en.md` are the short overview; `docs/guide.md` documents the user-facing surface and
+  how each stage works; `src/cli.js` is the authoritative flag list. Diagrams live in `assets/` (zh/en, light/dark).
 - Pipeline, one stage per module: `src/discovery/` -> `src/sample.js` -> `src/distill.js` -> `src/analyze.js` ->
   `src/consolidate.js` + `src/fold.js` -> `src/synthesize.js` (`src/workspace.js`, `src/diff.js`) ->
   `src/proposal.js` -> `src/apply/`. Read a module's header comment before changing its stage.
