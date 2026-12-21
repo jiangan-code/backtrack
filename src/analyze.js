@@ -269,7 +269,7 @@ function promptPathFor(state, transcript) {
  * The raw-transcript escape hatch must open one session, not expose a shared database
  * or require queries against an undocumented schema. File-backed sessions and remote
  * cached copies already have session-specific paths; local SQLite sessions need a
- * temporary export here. See README.md's Distill section for its lifecycle.
+ * temporary export here. See docs/guide.md's Distill section for its lifecycle.
  *
  * @returns {string | null}
  */

@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="100%" role="img" aria-label="backpass 工作原理：从 agent 会话到更新后的记忆文件">
+  <defs>
+    <pattern id="dot-grid-dark" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.8" fill="#30363D" opacity="0.5"/>
+    </pattern>
+    <marker id="arrow-dark" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 6 4 L 1 6.5" fill="none" stroke="#484F58" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-green-dark" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 6 4 L 1 6.5" fill="none" stroke="#4E9A6F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="349" rx="12" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+  <rect x="1" y="1" width="958" height="348" rx="11.5" fill="url(#dot-grid-dark)"/>
+
+  <!-- Header & legend -->
+  <text x="28" y="34" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#6E7681">BACKWARD PASS · 工作原理</text>
+  <g transform="translate(668, 29)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#6E7681">
+    <circle cx="0" cy="-3.5" r="2.8" fill="#D0D7DE"/>
+    <text x="9" y="0">会话证据流</text>
+    <circle cx="96" cy="-3.5" r="2.8" fill="#4E9A6F"/>
+    <text x="105" y="0">写回权重</text>
+    <circle cx="180" cy="-3.5" r="2.8" fill="#C49354"/>
+    <text x="189" y="0">硬性门槛</text>
+  </g>
+
+  <!-- Read-only analysis panel -->
+  <rect x="164" y="62" width="518" height="226" rx="10" fill="#11161E" stroke="#30363D" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="180" y="88" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.05em" fill="#9BA3AE">backpass · 只读分析，从不写入仓库</text>
+
+  <!-- Main rail -->
+  <path d="M 144 150 L 178 150" fill="none" stroke="#484F58" stroke-width="1.25" marker-end="url(#arrow-dark)"/>
+  <line x1="266" y1="150" x2="280" y2="150" stroke="#484F58" stroke-width="1.25"/>
+  <line x1="366" y1="150" x2="380" y2="150" stroke="#484F58" stroke-width="1.25"/>
+  <line x1="466" y1="150" x2="480" y2="150" stroke="#484F58" stroke-width="1.25"/>
+  <line x1="566" y1="150" x2="580" y2="150" stroke="#484F58" stroke-width="1.25"/>
+  <path d="M 666 150 L 708 150" fill="none" stroke="#484F58" stroke-width="1.25" marker-end="url(#arrow-dark)"/>
+  <path d="M 792 150 L 816 150" fill="none" stroke="#4E9A6F" stroke-width="1.4" marker-end="url(#arrow-green-dark)"/>
+
+  <!-- Return loop: the updated weights drive the next sessions -->
+  <path d="M 878 183 L 878 312 Q 878 322 868 322 L 92 322 Q 82 322 82 312 L 82 183" fill="none" stroke="#4E9A6F" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55" marker-end="url(#arrow-green-dark)"/>
+
+  <!-- Particles (behind cards) -->
+  <g>
+    <circle r="2.6" fill="#D0D7DE" opacity="0.92"><animateMotion dur="5.2s" begin="-0.4s" repeatCount="indefinite" path="M 144 150 L 710 150" /></circle>
+    <circle r="1.9" fill="#D0D7DE" opacity="0.48"><animateMotion dur="5.2s" begin="-0.475s" repeatCount="indefinite" path="M 144 150 L 710 150" /></circle>
+    <circle r="1.3" fill="#D0D7DE" opacity="0.22"><animateMotion dur="5.2s" begin="-0.55s" repeatCount="indefinite" path="M 144 150 L 710 150" /></circle>
+    <circle r="0.85" fill="#D0D7DE" opacity="0.09"><animateMotion dur="5.2s" begin="-0.625s" repeatCount="indefinite" path="M 144 150 L 710 150" /></circle>
+    <circle r="2.6" fill="#D0D7DE" opacity="0.92"><animateMotion dur="5.2s" begin="-3s" repeatCount="indefinite" path="M 144 150 L 710 150" /></circle>
+    <circle r="1.9" fill="#D0D7DE" opacity="0.48"><animateMotion dur="5.2s" begin="-3.075s" repeatCount="indefinite" path="M 144 150 L 710 150" /></circle>
+    <circle r="1.3" fill="#D0D7DE" opacity="0.22"><animateMotion dur="5.2s" begin="-3.15s" repeatCount="indefinite" path="M 144 150 L 710 150" /></circle>
+    <circle r="0.85" fill="#D0D7DE" opacity="0.09"><animateMotion dur="5.2s" begin="-3.225s" repeatCount="indefinite" path="M 144 150 L 710 150" /></circle>
+    <circle r="2.5" fill="#4E9A6F" opacity="0.95"><animateMotion dur="1.6s" begin="-0.3s" repeatCount="indefinite" path="M 792 150 L 818 150" /></circle>
+    <circle r="1.8" fill="#4E9A6F" opacity="0.5"><animateMotion dur="1.6s" begin="-0.36s" repeatCount="indefinite" path="M 792 150 L 818 150" /></circle>
+    <circle r="1.1" fill="#4E9A6F" opacity="0.2"><animateMotion dur="1.6s" begin="-0.42s" repeatCount="indefinite" path="M 792 150 L 818 150" /></circle>
+    <circle r="2.4" fill="#4E9A6F" opacity="0.9"><animateMotion dur="7.5s" begin="-1.2s" repeatCount="indefinite" path="M 878 183 L 878 312 Q 878 322 868 322 L 92 322 Q 82 322 82 312 L 82 183" /></circle>
+    <circle r="1.7" fill="#4E9A6F" opacity="0.46"><animateMotion dur="7.5s" begin="-1.29s" repeatCount="indefinite" path="M 878 183 L 878 312 Q 878 322 868 322 L 92 322 Q 82 322 82 312 L 82 183" /></circle>
+    <circle r="1.1" fill="#4E9A6F" opacity="0.2"><animateMotion dur="7.5s" begin="-1.38s" repeatCount="indefinite" path="M 878 183 L 878 312 Q 878 322 868 322 L 92 322 Q 82 322 82 312 L 82 183" /></circle>
+    <circle r="0.7" fill="#4E9A6F" opacity="0.08"><animateMotion dur="7.5s" begin="-1.47s" repeatCount="indefinite" path="M 878 183 L 878 312 Q 878 322 868 322 L 92 322 Q 82 322 82 312 L 82 183" /></circle>
+    <circle r="2.4" fill="#4E9A6F" opacity="0.9"><animateMotion dur="7.5s" begin="-4.95s" repeatCount="indefinite" path="M 878 183 L 878 312 Q 878 322 868 322 L 92 322 Q 82 322 82 312 L 82 183" /></circle>
+    <circle r="1.7" fill="#4E9A6F" opacity="0.46"><animateMotion dur="7.5s" begin="-5.04s" repeatCount="indefinite" path="M 878 183 L 878 312 Q 878 322 868 322 L 92 322 Q 82 322 82 312 L 82 183" /></circle>
+    <circle r="1.1" fill="#4E9A6F" opacity="0.2"><animateMotion dur="7.5s" begin="-5.13s" repeatCount="indefinite" path="M 878 183 L 878 312 Q 878 322 868 322 L 92 322 Q 82 322 82 312 L 82 183" /></circle>
+    <circle r="0.7" fill="#4E9A6F" opacity="0.08"><animateMotion dur="7.5s" begin="-5.22s" repeatCount="indefinite" path="M 878 183 L 878 312 Q 878 322 868 322 L 92 322 Q 82 322 82 312 L 82 183" /></circle>
+  </g>
+
+  <!-- Loop label -->
+  <rect x="243.8" y="311" width="472.4" height="22" rx="11" fill="#0D1117" stroke="#264A37" stroke-width="0.8"/>
+  <text x="480" y="325.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10" fill="#4E9A6F">accept 后写回 → 下一批 agent 会话读到新权重（前向传播）→ 新 transcript（loss 信号）</text>
+
+  <!-- Left node: agent sessions -->
+  <g>
+    <rect x="20" y="117" width="124" height="66" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+    <g fill="none" stroke="#F0F6FC" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 33 128 L 40 128 L 44 132 L 44 144 L 33 144 Z"/>
+      <line x1="36" y1="135" x2="41" y2="135"/>
+      <line x1="36" y1="139" x2="41" y2="139"/>
+    </g>
+    <text x="51" y="141" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#F0F6FC">Agent 会话</text>
+    <text x="82" y="166" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#6E7681">7 种 harness</text>
+  </g>
+
+  <!-- Five analysis stages -->
+  <g>
+    <rect x="180" y="120" width="86" height="60" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <rect x="180" y="120" width="86" height="60" rx="7" fill="none" stroke="#D0D7DE" stroke-width="1.3" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.189;0.279;0.477;1" dur="2.6s" repeatCount="indefinite"/></rect>
+    <text x="188" y="135" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#6E7681">01</text>
+    <text x="223" y="154" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#F0F6FC">采样</text>
+    <text x="223" y="169" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="9.5" fill="#6E7681">关联本仓库会话</text>
+  </g>
+  <g>
+    <rect x="280" y="120" width="86" height="60" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <rect x="280" y="120" width="86" height="60" rx="7" fill="none" stroke="#D0D7DE" stroke-width="1.3" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.543;0.633;0.831;1" dur="2.6s" repeatCount="indefinite"/></rect>
+    <text x="288" y="135" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#6E7681">02</text>
+    <text x="323" y="154" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#F0F6FC">蒸馏</text>
+    <text x="323" y="169" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="9.5" fill="#6E7681">压缩 96–99%</text>
+  </g>
+  <g>
+    <rect x="380" y="120" width="86" height="60" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <rect x="380" y="120" width="86" height="60" rx="7" fill="none" stroke="#D0D7DE" stroke-width="1.3" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.896;0.986;0.999;1" dur="2.6s" repeatCount="indefinite"/></rect>
+    <text x="388" y="135" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#6E7681">03</text>
+    <text x="423" y="154" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#F0F6FC">计算 loss</text>
+    <text x="423" y="169" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="9.5" fill="#6E7681">逐会话找证据</text>
+  </g>
+  <g>
+    <rect x="480" y="120" width="86" height="60" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <rect x="480" y="120" width="86" height="60" rx="7" fill="none" stroke="#D0D7DE" stroke-width="1.3" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.249;0.339;0.537;1" dur="2.6s" repeatCount="indefinite"/></rect>
+    <text x="488" y="135" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#6E7681">04</text>
+    <text x="523" y="154" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#F0F6FC">聚合梯度</text>
+    <text x="523" y="169" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="9.5" fill="#6E7681">聚类 · 计相关度</text>
+  </g>
+  <g>
+    <rect x="580" y="120" width="86" height="60" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <rect x="580" y="120" width="86" height="60" rx="7" fill="none" stroke="#D0D7DE" stroke-width="1.3" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.603;0.693;0.891;1" dur="2.6s" repeatCount="indefinite"/></rect>
+    <text x="588" y="135" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#6E7681">05</text>
+    <text x="623" y="154" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#F0F6FC">梯度下降</text>
+    <text x="623" y="169" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="9.5" fill="#6E7681">在暂存副本里改</text>
+  </g>
+
+  <!-- Hard gates -->
+  <g>
+    <path d="M 404 180 L 404 210" fill="none" stroke="#C49354" stroke-width="1.15" stroke-dasharray="3 3" opacity="0.75">
+      <animate attributeName="stroke-dashoffset" values="6;0" dur="0.9s" repeatCount="indefinite"/>
+    </path>
+    <rect x="180" y="212" width="236" height="56" rx="8" fill="#211A12" stroke="#4A3823" stroke-width="1"/>
+    <circle cx="196" cy="231" r="3" fill="#C49354"/>
+    <text x="206" y="235" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#F0F6FC">证据门槛</text>
+    <text x="194" y="255" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="9.5" fill="#9BA3AE">增 / 删 / 改都需 ≥ 2 个会话的原文引用</text>
+  </g>
+  <g>
+    <path d="M 623 180 L 623 210" fill="none" stroke="#C49354" stroke-width="1.15" stroke-dasharray="3 3" opacity="0.75">
+      <animate attributeName="stroke-dashoffset" values="6;0" dur="0.9s" repeatCount="indefinite"/>
+    </path>
+    <rect x="430" y="212" width="236" height="56" rx="8" fill="#211A12" stroke="#4A3823" stroke-width="1"/>
+    <circle cx="446" cy="231" r="3" fill="#C49354"/>
+    <text x="456" y="235" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#F0F6FC">Token 预算</text>
+    <text x="444" y="255" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="9.5" fill="#9BA3AE">常驻默认 5,000 tok，超出则零和或抽成 skill</text>
+  </g>
+
+  <!-- Apply: the human gate -->
+  <g>
+    <rect x="710" y="117" width="82" height="66" rx="8" fill="#211A12" stroke="#4A3823" stroke-width="1.2"/>
+    <rect x="710" y="117" width="82" height="66" rx="8" fill="none" stroke="#C49354" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.001;0.050;0.248;1" dur="2.6s" repeatCount="indefinite"/></rect>
+    <text x="718" y="133" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#C49354">06</text>
+    <text x="751" y="153" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#F0F6FC">Apply</text>
+    <text x="751" y="169" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="9.5" fill="#C49354">人工把关</text>
+  </g>
+
+  <!-- Right node: updated weights -->
+  <g>
+    <rect x="818" y="117" width="120" height="66" rx="8" fill="#13231B" stroke="#264A37" stroke-width="1.2"/>
+    <circle cx="836" cy="138" r="8" fill="#4E9A6F" opacity="0.14">
+      <animate attributeName="r" values="7;10.5;7" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.22;0.04;0.22" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="836" cy="138" r="6.5" fill="#4E9A6F"/>
+    <path d="M 833 138.2 L 835.2 140.4 L 839.2 135.8" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="850" y="142" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#F0F6FC">权重更新</text>
+    <text x="878" y="167" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#4E9A6F">AGENTS.md · skills</text>
+  </g>
+</svg>

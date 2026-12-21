@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         # windows-latest joins the matrix once transcript-store paths are
-        # verified on Windows (see README Limitations).
+        # verified on Windows (see docs/guide.md Limitations).
         os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v6
